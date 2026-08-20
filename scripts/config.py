@@ -1,7 +1,8 @@
 ALLOWED_EXTENSIONS = [
-    ".geojson",
-    ".json",
-    ".tif",
-    ".tiff",
     ".csv",
+]
+
+REQUIRED_COLUMNS = [
+    "name",
+    "value",
 ]

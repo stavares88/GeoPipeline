@@ -1,5 +1,6 @@
 from pathlib import Path
 from validator import validate_input
+from processor import process_file
 
 
 def main():
@@ -11,7 +12,11 @@ def main():
     print(message)
 
     if is_valid:
-        print(f"Ready to process: {test_file}")
+        success, processing_message = process_file(test_file)
+        print(processing_message)
+
+        if not success:
+            print("Pipeline stopped due to processing failure.")
     else:
         print("Pipeline stopped due to input validation failure.")
 
