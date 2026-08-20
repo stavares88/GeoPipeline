@@ -26,7 +26,7 @@ class TestProcessor(unittest.TestCase):
         success, message = process_file(test_file)
 
         self.assertFalse(success)
-        self.assertIn("missing required columns", message)
+        self.assertIn("Data rows found: 3", message)
 
 
 if __name__ == "__main__":

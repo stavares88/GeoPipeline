@@ -3,6 +3,7 @@ ALLOWED_EXTENSIONS = [
 ]
 
 REQUIRED_COLUMNS = [
-    "name",
-    "value",
+    "location_name",
+    "latitude",
+    "longitude",
 ]
