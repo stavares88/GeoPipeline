@@ -29,6 +29,25 @@ def process_file(file_path):
 
             rows = list(reader)
 
+        for row_number, row in enumerate(rows, start=2):
+            try:
+                latitude = float(row["latitude"])
+                longitude = float(row["longitude"])
+            except ValueError:
+                return False, (
+                    f"Invalid coordinate value in row {row_number}."
+                )
+
+            if not -90 <= latitude <= 90:
+                return False, (
+                    f"Latitude out of range in row {row_number}: {latitude}"
+                )
+
+            if not -180 <= longitude <= 180:
+                return False, (
+                    f"Longitude out of range in row {row_number}: {longitude}"
+                )
+
         data_row_count = len(rows)
 
         return True, (

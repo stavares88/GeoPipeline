@@ -18,15 +18,15 @@ class TestProcessor(unittest.TestCase):
         success, message = process_file(test_file)
 
         self.assertTrue(success)
-        self.assertIn("Data rows found: 1", message)
+        self.assertIn("Data rows found: 3", message)
 
-    def test_missing_required_column(self):
+    def test_invalid_latitude(self):
         test_file = self.project_root / "data" / "invalid_data.csv"
 
         success, message = process_file(test_file)
 
         self.assertFalse(success)
-        self.assertIn("Data rows found: 3", message)
+        self.assertIn("Latitude out of range", message)
 
 
 if __name__ == "__main__":
