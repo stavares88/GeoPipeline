@@ -1,22 +1,49 @@
 # GeoPipeline
 
-GeoPipeline is a Python-based geospatial automation project focused on building a structured workflow for processing, validating, and managing geospatial data.
+GeoPipeline is a Python-based geospatial data pipeline that validates location data from CSV files and stores valid records in a SQLite database.
 
-## Project Goals
+## Features
 
-- Automate repetitive geospatial data workflows
-- Practice Python and ArcPy development
-- Build reusable and maintainable GIS scripts
-- Implement data validation and error handling
-- Create a portfolio project that demonstrates practical GIS automation skills
+- Validates CSV input files
+- Checks for required columns
+- Validates latitude and longitude values
+- Ensures latitude values are between -90 and 90
+- Ensures longitude values are between -180 and 180
+- Stores validated geospatial records in SQLite
+- Prevents duplicate location records
+- Queries stored location data
+- Includes automated unit tests
+
+## Technologies Used
+
+- Python
+- SQLite
+- SQL
+- CSV
+- unittest
+- Git
+- GitHub
 
 ## Project Structure
 
-- `data/` - Project data and sample datasets
-- `scripts/` - Python and ArcPy automation scripts
-- `docs/` - Project documentation
-- `tests/` - Automated tests
-
-## Status
-
-🚧 In Development
+```text
+GeoPipeline/
+│
+├── data/
+│   ├── sample_data.csv
+│   └── invalid_data.csv
+│
+├── scripts/
+│   ├── config.py
+│   ├── database.py
+│   ├── main.py
+│   ├── processor.py
+│   └── query_database.py
+│
+├── tests/
+│   ├── test_database.py
+│   └── test_processor.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
