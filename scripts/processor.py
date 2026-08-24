@@ -2,6 +2,7 @@ from pathlib import Path
 import csv
 
 from config import REQUIRED_COLUMNS
+from database import create_database, insert_locations
 
 
 def process_file(file_path):
@@ -47,6 +48,9 @@ def process_file(file_path):
                 return False, (
                     f"Longitude out of range in row {row_number}: {longitude}"
                 )
+
+        create_database()
+        insert_locations(rows)
 
         data_row_count = len(rows)
 
